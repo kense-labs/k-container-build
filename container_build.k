@@ -1,7 +1,7 @@
 namespace container_build;
 
 import std;
-import .internal.core;
+import .internal.container_build_core;
 
 struct BuildContext {
     max_bytes:     i64 = 1024,
@@ -26,7 +26,7 @@ fn build_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn pack_context(ctx: BuildContext&, path: const u8[:], size: i64, ignored: bool) -> PackResult {
-    if !core::is_safe_rel_path(path) {
+    if !container_build_core::is_safe_rel_path(path) {
         return PackResult { ok: false, rc: 1, included: false, total_bytes: ctx.total_bytes };
     }
     if size < 0 || ctx.max_bytes <= 0 {
