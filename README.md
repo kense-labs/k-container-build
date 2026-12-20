@@ -1,6 +1,6 @@
 # k-container-build
 
-K0967 · 构建上下文打包 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0967 · 构建上下文打包 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 容器构建上下文打包器，校验相对路径无穿越（拒绝 .. 与绝对路径）、应用忽略规则并强制上下文总字节配额。
 
@@ -11,7 +11,7 @@ K0967 · 构建上下文打包 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import container_build;`：
 
 ```sh
-k add kense-labs/k-container-build --version "^0.1.0"
+k add kense-labs/k-container-build --version "^0.1.1"
 k lock
 k audit
 ```
