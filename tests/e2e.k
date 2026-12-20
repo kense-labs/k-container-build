@@ -14,5 +14,10 @@ fn main() {
 
     let e2 = container_build::pack_context(ctx, "big.bin", 400, false);
     assert(!e2.ok && e2.rc == 3);
+    assert(container_build::build_diagnostic(2) == "negative_file_size");
+    assert(container_build::build_diagnostic(3) == "context_size_limit_exceeded");
+    assert(container_build::build_diagnostic(99) == "unknown_error");
+    let e_neg = container_build::pack_context(ctx, "src/a.k", -1, false);
+    assert(!e_neg.ok && e_neg.rc == 2);
     print("E2E OK");
 }
