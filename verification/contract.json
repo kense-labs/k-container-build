@@ -1,0 +1,8 @@
+{
+  "scope": "容器构建上下文打包器，校验相对路径无穿越（拒绝 .. 与绝对路径）、应用忽略规则并强制上下文总字节配额。",
+  "domain": "路径安全性、忽略标志、文件大小与上下文字节上限共 36 组打包验证。",
+  "mutant": [
+    "    if ctx.total_bytes + size > ctx.max_bytes {",
+    "    if ctx.total_bytes > ctx.max_bytes {"
+  ]
+}
