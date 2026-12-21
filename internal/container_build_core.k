@@ -2,7 +2,7 @@ namespace container_build_core;
 
 import std;
 
-fn has_dotdot(p: const u8[:]) -> bool {
+inline fn has_dotdot(p: const u8[:]) -> bool {
     var i: i64 = 0;
     while i + 3 < p.len {
         if p[i] == 47 && p[i + 1] == 46 && p[i + 2] == 46 && p[i + 3] == 47 { return true; }
@@ -11,7 +11,7 @@ fn has_dotdot(p: const u8[:]) -> bool {
     return false;
 }
 
-fn is_safe_rel_path(p: const u8[:]) -> bool {
+inline fn is_safe_rel_path(p: const u8[:]) -> bool {
     if p.len == 0 || p[0] == 47 { return false; }
     if p == ".." || starts_with(p, "../") || ends_with(p, "/..") || has_dotdot(p) {
         return false;
